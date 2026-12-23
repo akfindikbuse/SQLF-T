@@ -435,7 +435,7 @@
 
   <!-- TOPBAR -->
   <div class="topbar">
-    <div class="page-title" id="pageTitle">Merhaba, <span>Buse!</span> Bugun nasılsın bakalım?💗</div>
+    <div class="page-title" id="pageTitle">Merhaba, <span>Buse!</span> Bugün nasılsın bakalım?💗</div>
   </div>
 
   <!-- DASHBOARD -->
@@ -646,8 +646,8 @@
   window.addEventListener('DOMContentLoaded', () => {
     const bugun = new Date().toISOString().split('T')[0];
     document.getElementById('antrenman-tarih').value = bugun;
-    sporlarGetir();
-    antrenmanlarGetir();
+    // Spor adlarının görünmesi için önce sporlar, sonra antrenmanlar yüklenir
+    sporlarGetir().then(antrenmanlarGetir);
   });
 
   // SECTION GEÇİŞ
@@ -659,7 +659,7 @@
       el.classList.toggle('active', i === ['dashboard','antrenman','liste','durum'].indexOf(sec));
     });
     const titles = {
-      dashboard: 'Merhaba, <span>Deniz!</span> 👋',
+      dashboard: 'Merhaba, <span>Buse!</span> Bugün nasılsın bakalım?💗',
       antrenman: 'Yeni <span>Antrenman</span> Ekle',
       liste: 'Tüm <span>Antrenmanlarım</span>',
       durum: 'Ruh Hali & <span>Durum</span>',
@@ -729,7 +729,8 @@
 
   // SON ANTRENMANLAR
   function sonAntrenmanlarRender() {
-    const son5 = [...antrenmanlar].slice(0, 5);
+    // Tarihe göre en yeni 5 antrenman
+    const son5 = [...antrenmanlar].sort((a, b) => b.tarih.localeCompare(a.tarih) || b.id - a.id).slice(0, 5);
     const container = document.getElementById('son-antrenmanlar-container');
     if (son5.length === 0) {
       container.innerHTML = `<div class="empty-state"><i class="bi bi-calendar-x"></i><p>Henüz antrenman yok. Hadi başlayalım!</p></div>`;
